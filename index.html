@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>strptime generator: date format string detector</title>
+  <meta name="description" content="Paste a date string, get the format string to parse it in Python, C, Go, Java, .NET, JavaScript, Rust, PHP, SQL and more. Runs entirely in your browser.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📅</text></svg>">
+</head>
+<body>
+  <main>
+    <header>
+      <h1><span class="pct">%</span>strptime generator</h1>
+      <p class="tagline">Paste a date string. Get the format string that parses it, in the language you use.</p>
+    </header>
+
+    <section class="card">
+      <label for="input" class="label">Date string</label>
+      <input id="input" type="text" spellcheck="false" autocomplete="off" autofocus
+             placeholder="Thu, 25 Oct 2018 20:25:39 -0000">
+      <div class="examples" id="examples" aria-label="Examples"></div>
+    </section>
+
+    <section class="card" id="detected" hidden>
+      <div class="row-between">
+        <h2>Detected</h2>
+        <div id="order" class="order" hidden>
+          <span>Ambiguous date. Read it as</span>
+          <label><input type="radio" name="order" value="MDY"> month/day</label>
+          <label><input type="radio" name="order" value="DMY"> day/month</label>
+        </div>
+      </div>
+      <div id="pieces" class="pieces"></div>
+      <p class="interp">Interpreted as <code id="interp"></code></p>
+      <ul id="warnings" class="warnings"></ul>
+    </section>
+
+    <section class="card" id="output" hidden>
+      <div class="row-between">
+        <h2>Format</h2>
+        <select id="target" aria-label="Language or library"></select>
+      </div>
+      <div id="formatWrap" class="format-wrap">
+        <code id="format" class="format"></code>
+        <button class="copy" data-copy="format" type="button">Copy</button>
+      </div>
+      <ul id="notes" class="notes"></ul>
+      <p id="hint" class="hint" hidden></p>
+      <div class="snippet-wrap" id="snippetWrap">
+        <pre id="snippet" class="snippet"></pre>
+        <button class="copy" data-copy="snippet" type="button">Copy</button>
+      </div>
+      <div id="shortcuts" class="shortcuts"></div>
+    </section>
+
+    <section class="card" id="allWrap" hidden>
+      <details id="allDetails">
+        <summary><h2>All languages</h2></summary>
+        <table id="all" class="all"><tbody></tbody></table>
+      </details>
+    </section>
+
+    <footer>
+      Runs entirely in your browser; nothing you type leaves the page.
+      Formats are heuristics: check the interpretation above before trusting them.
+    </footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
